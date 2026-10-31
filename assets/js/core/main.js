@@ -1017,9 +1017,31 @@ function showToastNotification(eventName, eventParams) {
 }
 
 // Global binding for simple button triggers
-window.trackCtaClick = function(channel, sectionName) {
-  trackEvent(`click_${channel}_cta`, { section: sectionName });
-};
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-language], [data-feed-platform], [data-track-event], [data-placeholder-link]");
+  if (!target) return;
+
+  if (target.hasAttribute("data-placeholder-link")) {
+    event.preventDefault();
+  }
+
+  const language = target.dataset.language;
+  if (language && typeof window.setLanguage === "function") {
+    window.setLanguage(language);
+  }
+
+  const platform = target.dataset.feedPlatform;
+  if (platform) {
+    showFeed(platform);
+  }
+
+  const eventName = target.dataset.trackEvent;
+  if (eventName) {
+    trackEvent(eventName, {
+      [target.dataset.trackParam || "section"]: target.dataset.trackValue
+    });
+  }
+});
 
 // ─── Social Proof Counter (count-up animation) ───────────────────────────────
 function initCounters() {
@@ -1104,7 +1126,7 @@ function initCookieConsent() {
 }
 
 // ─── Social Media Feed Tab Switcher ──────────────────────────────────────────
-window.showFeed = function(platform) {
+function showFeed(platform) {
   const selectedFeed = document.getElementById(`feed-${platform}`);
   const selectedTab = document.getElementById(`tab-${platform}`);
   if (!selectedFeed || !selectedTab) return;
@@ -1119,7 +1141,7 @@ window.showFeed = function(platform) {
   selectedTab.classList.add('bg-leaf', 'text-white', 'border-leaf');
   selectedTab.classList.remove('bg-white', 'text-riceBrown', 'border-beige');
   trackEvent('social_feed_tab_switch', { platform });
-};
+}
 
 // ─── Register all new inits ───────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {

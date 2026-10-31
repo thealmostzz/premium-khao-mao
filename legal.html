@@ -11,29 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="assets/vendor/js/tailwind-cdn.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#F8F1E6',
-            ivory: '#FFFDF8',
-            leaf: '#214D38',
-            riceGreen: '#7C9A62',
-            gold: '#C9A45C',
-            riceBrown: '#8B6A45',
-            charcoal: '#2B2B2B',
-            beige: '#E7D8C2'
-          },
-          fontFamily: {
-            serifThai: ['"Noto Serif Thai"', 'serif'],
-            sansThai: ['"Noto Sans Thai"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="assets/css/generated/tailwind.css">
   <link rel="stylesheet" href="assets/css/base/main.css">
 </head>
 <body data-page="legal" class="font-sansThai bg-cream text-charcoal">
@@ -45,8 +23,8 @@
       </a>
       <a href="index.html" class="text-2xl sm:text-3xl text-leaf font-bold font-serifThai tracking-tight" data-i18n-html="brand_name">ข้าวเม่า<span class="premium-gold-text">พรีเมี่ยม</span></a>
       <div class="lang-switcher" role="group" aria-label="ตัวเลือกภาษา" data-i18n-attr="aria-label:lang_switcher_label">
-        <button onclick="setLanguage('th')" data-lang="th" class="lang-toggle lang-toggle-btn">TH</button>
-        <button onclick="setLanguage('en')" data-lang="en" class="lang-toggle lang-toggle-btn">EN</button>
+        <button data-language="th" data-lang="th" class="lang-toggle lang-toggle-btn">TH</button>
+        <button data-language="en" data-lang="en" class="lang-toggle lang-toggle-btn">EN</button>
       </div>
     </div>
   </header>
@@ -97,31 +75,8 @@
     </div>
   </footer>
 
+  <script src="assets/js/i18n/html-policy.js"></script>
   <script src="assets/js/i18n/translations.js"></script>
-  <script>
-    (function () {
-      const pageTitles = {
-        th: "นโยบายและเงื่อนไขสำคัญก่อนสั่งซื้อ | ข้าวเม่าพรีเมี่ยม",
-        en: "Privacy and Ordering Terms | Premium Khao Mao"
-      };
-      const pageDescriptions = {
-        th: "นโยบายความเป็นส่วนตัวและเงื่อนไขการสั่งซื้อของข้าวเม่าพรีเมี่ยม",
-        en: "Privacy policy and order terms for Premium Khao Mao."
-      };
-
-      const descriptionMeta = document.querySelector('meta[name=\"description\"]');
-
-      function applyLegalMeta() {
-        const lang = typeof window.getCurrentLanguage === "function" ? window.getCurrentLanguage() : "th";
-        document.title = pageTitles[lang] || pageTitles.th;
-        if (descriptionMeta) {
-          descriptionMeta.setAttribute("content", pageDescriptions[lang] || pageDescriptions.th);
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", applyLegalMeta);
-      window.addEventListener("languagechange", applyLegalMeta);
-    })();
-  </script>
+  <script src="assets/js/core/legal-page.js"></script>
 </body>
 </html>

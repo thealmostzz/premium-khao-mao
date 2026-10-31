@@ -8,10 +8,10 @@ const translations = fs.readFileSync('assets/js/i18n/translations.js', 'utf8');
 
 test('social section provides a safe Facebook placeholder', () => {
   assert.match(html, /id="tab-facebook"/);
-  assert.match(html, /onclick="showFeed\('facebook'\)"/);
+  assert.match(html, /data-feed-platform="facebook" id="tab-facebook"/);
   assert.match(html, /id="feed-facebook"/);
   assert.match(html, /ติดตาม Facebook/);
-  assert.match(html, /href="#" onclick="return false;"/);
+  assert.match(html, /href="#" data-placeholder-link/);
   assert.match(main, /feed-\$\{platform\}/);
 });
 

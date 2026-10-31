@@ -30,30 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS (local copy, no external CDN) -->
-  <script src="assets/vendor/js/tailwind-cdn.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#F8F1E6',
-            ivory: '#FFFDF8',
-            leaf: '#214D38',
-            riceGreen: '#7C9A62',
-            gold: '#C9A45C',
-            riceBrown: '#8B6A45',
-            charcoal: '#2B2B2B',
-            beige: '#E7D8C2',
-          },
-          fontFamily: {
-            serifThai: ['"Noto Serif Thai"', 'serif'],
-            sansThai: ['"Noto Sans Thai"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="assets/css/generated/tailwind.css">
 
   <!-- Custom CSS for transitions and micro-animations -->
   <link rel="stylesheet" href="assets/css/base/main.css">
@@ -93,10 +70,6 @@
     ]
   }
   </script>
-  <script>
-    // Queue analytics events (used by assets/js/core/main.js)
-    window.dataLayer = window.dataLayer || [];
-  </script>
 </head>
 <body class="font-sansThai bg-cream text-charcoal">
 
@@ -128,16 +101,16 @@
       <!-- Desktop Actions -->
       <div class="hidden md:flex items-center gap-3">
         <div class="lang-switcher" role="group" aria-label="ตัวเลือกภาษา" data-i18n-attr="aria-label:lang_switcher_label">
-          <button onclick="setLanguage('th')" data-lang="th" class="lang-toggle lang-toggle-btn">TH</button>
-          <button onclick="setLanguage('en')" data-lang="en" class="lang-toggle lang-toggle-btn">EN</button>
+          <button data-language="th" data-lang="th" class="lang-toggle lang-toggle-btn">TH</button>
+          <button data-language="en" data-lang="en" class="lang-toggle lang-toggle-btn">EN</button>
         </div>
       </div>
 
       <!-- Mobile Controls (Hamburger & Lang) -->
       <div class="flex items-center md:hidden space-x-4">
         <div class="lang-switcher lang-switcher-mobile" role="group" aria-label="ตัวเลือกภาษา" data-i18n-attr="aria-label:lang_switcher_label">
-          <button onclick="setLanguage('th')" data-lang="th" class="lang-toggle lang-toggle-btn">TH</button>
-          <button onclick="setLanguage('en')" data-lang="en" class="lang-toggle lang-toggle-btn">EN</button>
+          <button data-language="th" data-lang="th" class="lang-toggle lang-toggle-btn">TH</button>
+          <button data-language="en" data-lang="en" class="lang-toggle lang-toggle-btn">EN</button>
         </div>
         
         <!-- Mobile Hamburger Button -->
@@ -195,7 +168,7 @@
             <!-- Hero CTAs -->
             <div class="flex flex-col sm:flex-row gap-4 pt-2">
               <a href="https://line.me/ti/p/~peeradet22" target="_blank" rel="noopener noreferrer"
-                 onclick="trackCtaClick('line', 'hero_primary')"
+                 data-track-event="click_line_cta" data-track-value="hero_primary"
                  class="inline-flex items-center justify-center rounded-full bg-leaf px-8 py-4 text-base font-bold text-white shadow-lg hover:bg-charcoal transition-all hover-scale border border-gold/30"
                  >
                 <svg class="mr-2 h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -205,7 +178,7 @@
                 <span data-i18n="hero_cta1">ทัก LINE สั่งซื้อเลย</span>
               </a>
               <a href="#giftset"
-                 onclick="trackEvent('click_gift_set_cta', { section: 'hero_secondary' })"
+                 data-track-event="click_gift_set_cta" data-track-value="hero_secondary"
                  class="inline-flex items-center justify-center rounded-full border-2 border-leaf px-8 py-4 text-base font-bold text-leaf bg-white hover:bg-leaf hover:text-white transition-all hover-scale"
                  hidden
                  style="display: none"
@@ -440,7 +413,7 @@
 
             <div class="pt-4 flex flex-col sm:flex-row gap-4">
               <a href="https://line.me/ti/p/~peeradet22" target="_blank" rel="noopener noreferrer"
-                 onclick="trackCtaClick('line', 'giftset')"
+                 data-track-event="click_line_cta" data-track-value="giftset"
                  class="inline-flex items-center justify-center rounded-full bg-leaf px-8 py-3.5 text-base font-bold text-white shadow-md hover:bg-charcoal transition-all hover-scale border border-gold/20">
                 <svg class="mr-2 h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M12 3C6.477 3 2 6.94 2 11.8c0 2.761 1.446 5.226 3.708 6.837L5.1 21.5l3.277-1.703c1.146.337 2.363.503 3.623.503 5.523 0 10-3.94 10-8.8S17.523 3 12 3z" fill="#06C755"/>
@@ -450,7 +423,7 @@
               </a>
               <!-- Temporarily hidden: Corporate/B2B is not yet available. -->
               <a href="#corporate"
-                 onclick="trackEvent('click_corporate_cta', { section: 'giftset_secondary' })"
+                 data-track-event="click_corporate_cta" data-track-value="giftset_secondary"
                  class="hidden inline-flex items-center justify-center rounded-full border border-leaf px-8 py-3.5 text-base font-semibold text-leaf bg-white hover:bg-cream">
                 <span data-i18n="giftset_cta_secondary">สั่งสำหรับองค์กร (B2B)</span>
               </a>
@@ -831,17 +804,17 @@
 
         <!-- Platform Tabs -->
         <div class="flex flex-wrap justify-center gap-3 mb-8 reveal">
-          <button onclick="showFeed('instagram')" id="tab-instagram"
+          <button data-feed-platform="instagram" id="tab-instagram"
             class="social-tab-btn flex items-center gap-2 px-5 py-2 rounded-full text-sm font-bold border-2 border-leaf bg-leaf text-white transition-all">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
             <span data-i18n="social_tab_instagram">Instagram</span>
           </button>
-          <button onclick="showFeed('tiktok')" id="tab-tiktok"
+          <button data-feed-platform="tiktok" id="tab-tiktok"
             class="social-tab-btn flex items-center gap-2 px-5 py-2 rounded-full text-sm font-bold border-2 border-beige bg-white text-riceBrown transition-all hover:border-leaf hover:text-leaf">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.86a8.27 8.27 0 004.84 1.55V6.96a4.85 4.85 0 01-1.07-.27z"/></svg>
             <span data-i18n="social_tab_tiktok">TikTok</span>
           </button>
-          <button onclick="showFeed('facebook')" id="tab-facebook"
+          <button data-feed-platform="facebook" id="tab-facebook"
             class="social-tab-btn flex items-center gap-2 px-5 py-2 rounded-full text-sm font-bold border-2 border-beige bg-white text-riceBrown transition-all hover:border-leaf hover:text-leaf">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.026 4.388 11.021 10.125 11.927v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.49 0-1.956.931-1.956 1.887v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.099 24 12.073z"/></svg>
             <span>Facebook</span>
@@ -851,7 +824,7 @@
         <!-- Instagram Feed -->
         <div id="feed-instagram" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 reveal">
           <!-- Post 1 -->
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
             <img src="assets/images/khao_mao_kluk.jpg?v=20260705-2" alt="ข้าวเม่าคลุก" data-i18n-attr="alt:social_instagram_alt_1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-leaf/0 group-hover:bg-leaf/40 transition-all duration-300 flex items-center justify-center">
               <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
@@ -862,7 +835,7 @@
             <span class="absolute top-2 right-2 bg-black/50 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">IG</span>
           </a>
           <!-- Post 2 -->
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
             <img src="assets/images/khao_mao_tod.jpg?v=20260705-2" alt="ข้าวเม่าทอด" data-i18n-attr="alt:social_instagram_alt_2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-leaf/0 group-hover:bg-leaf/40 transition-all duration-300 flex items-center justify-center">
               <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
@@ -873,7 +846,7 @@
             <span class="absolute top-2 right-2 bg-black/50 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">IG</span>
           </a>
           <!-- Post 3 -->
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
             <img src="assets/images/premium_gift_set.jpg?v=20260705-2" alt="ข้าวเม่ารางแพ็กพร้อมส่ง" data-i18n-attr="alt:social_instagram_alt_3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-leaf/0 group-hover:bg-leaf/40 transition-all duration-300 flex items-center justify-center">
               <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
@@ -884,7 +857,7 @@
             <span class="absolute top-2 right-2 bg-black/50 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">IG</span>
           </a>
           <!-- Post 4 -->
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
             <img src="assets/images/khao_mao_rang.jpg?v=20260705-2" alt="ข้าวเม่าราง" data-i18n-attr="alt:social_instagram_alt_4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-leaf/0 group-hover:bg-leaf/40 transition-all duration-300 flex items-center justify-center">
               <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
@@ -895,7 +868,7 @@
             <span class="absolute top-2 right-2 bg-black/50 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">IG</span>
           </a>
           <!-- Post 5 -->
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
             <img src="assets/images/corporate_gift_box.jpg?v=20260705-2" alt="ข้าวเม่าดิบแพ็กถุง" data-i18n-attr="alt:social_instagram_alt_5" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-leaf/0 group-hover:bg-leaf/40 transition-all duration-300 flex items-center justify-center">
               <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
@@ -906,7 +879,7 @@
             <span class="absolute top-2 right-2 bg-black/50 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">IG</span>
           </a>
           <!-- Post 6 -->
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer">
             <img src="assets/images/crispy_khao_mao.jpg?v=20260705-2" alt="ข้าวเม่าอบกรอบ" data-i18n-attr="alt:social_instagram_alt_6" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-leaf/0 group-hover:bg-leaf/40 transition-all duration-300 flex items-center justify-center">
               <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
@@ -921,7 +894,7 @@
         <!-- TikTok Feed (hidden by default) -->
         <div id="feed-tiktok" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 reveal">
           <!-- TikTok Post 1 -->
-          <a href="#" onclick="return false;" class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
+          <a href="#" data-placeholder-link class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
             <img src="assets/images/khao_mao_tod.jpg?v=20260705-2" alt="TikTok: ข้าวเม่าทอด" data-i18n-attr="alt:social_tiktok_alt_1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 flex flex-col justify-between p-2">
               <span class="self-end bg-black/60 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">TikTok</span>
@@ -932,7 +905,7 @@
             </div>
           </a>
           <!-- TikTok Post 2 -->
-          <a href="#" onclick="return false;" class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
+          <a href="#" data-placeholder-link class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
             <img src="assets/images/khao_mao_kluk.jpg?v=20260705-2" alt="TikTok: ข้าวเม่าคลุก" data-i18n-attr="alt:social_tiktok_alt_2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 flex flex-col justify-between p-2">
               <span class="self-end bg-black/60 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">TikTok</span>
@@ -943,7 +916,7 @@
             </div>
           </a>
           <!-- TikTok Post 3 -->
-          <a href="#" onclick="return false;" class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
+          <a href="#" data-placeholder-link class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
             <img src="assets/images/premium_gift_set.jpg?v=20260705-2" alt="TikTok: ข้าวเม่ารางแพ็กพร้อมส่ง" data-i18n-attr="alt:social_tiktok_alt_3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 flex flex-col justify-between p-2">
               <span class="self-end bg-black/60 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">TikTok</span>
@@ -954,7 +927,7 @@
             </div>
           </a>
           <!-- TikTok Post 4 -->
-          <a href="#" onclick="return false;" class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
+          <a href="#" data-placeholder-link class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
             <img src="assets/images/khao_mao_rang.jpg?v=20260705-2" alt="TikTok: ข้าวเม่าราง" data-i18n-attr="alt:social_tiktok_alt_4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 flex flex-col justify-between p-2">
               <span class="self-end bg-black/60 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">TikTok</span>
@@ -965,7 +938,7 @@
             </div>
           </a>
           <!-- TikTok Post 5 -->
-          <a href="#" onclick="return false;" class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
+          <a href="#" data-placeholder-link class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
             <img src="assets/images/corporate_gift_box.jpg?v=20260705-2" alt="TikTok: ข้าวเม่าดิบแพ็กถุง" data-i18n-attr="alt:social_tiktok_alt_5" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 flex flex-col justify-between p-2">
               <span class="self-end bg-black/60 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">TikTok</span>
@@ -976,7 +949,7 @@
             </div>
           </a>
           <!-- TikTok Post 6 -->
-          <a href="#" onclick="return false;" class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
+          <a href="#" data-placeholder-link class="group relative rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer" style="aspect-ratio:9/16; max-height: 280px;">
             <img src="assets/images/crispy_khao_mao.jpg?v=20260705-2" alt="TikTok: ข้าวเม่ากรอบ" data-i18n-attr="alt:social_tiktok_alt_6" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 flex flex-col justify-between p-2">
               <span class="self-end bg-black/60 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">TikTok</span>
@@ -990,27 +963,27 @@
 
         <!-- Facebook Feed Placeholder (hidden by default until a page URL is available) -->
         <div id="feed-facebook" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 reveal">
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/khao_mao_kluk.jpg?v=20260705-2" alt="Facebook: ข้าวเม่าคลุก" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/khao_mao_tod.jpg?v=20260705-2" alt="Facebook: ข้าวเม่าทอด" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/premium_gift_set.jpg?v=20260705-2" alt="Facebook: ข้าวเม่ารางแพ็กพร้อมส่ง" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/khao_mao_rang.jpg?v=20260705-2" alt="Facebook: ข้าวเม่าราง" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/corporate_gift_box.jpg?v=20260705-2" alt="Facebook: ชุดของขวัญข้าวเม่า" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
-          <a href="#" onclick="return false;" class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/crispy_khao_mao.jpg?v=20260705-2" alt="Facebook: ข้าวเม่าอบกรอบ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/khao_mao_kluk.jpg?v=20260705-2" alt="Facebook: ข้าวเม่าคลุก" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/khao_mao_tod.jpg?v=20260705-2" alt="Facebook: ข้าวเม่าทอด" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/premium_gift_set.jpg?v=20260705-2" alt="Facebook: ข้าวเม่ารางแพ็กพร้อมส่ง" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/khao_mao_rang.jpg?v=20260705-2" alt="Facebook: ข้าวเม่าราง" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/corporate_gift_box.jpg?v=20260705-2" alt="Facebook: ชุดของขวัญข้าวเม่า" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
+          <a href="#" data-placeholder-link class="group relative aspect-square rounded-xl overflow-hidden border border-beige shadow-sm cursor-pointer"><img src="assets/images/crispy_khao_mao.jpg?v=20260705-2" alt="Facebook: ข้าวเม่าอบกรอบ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><span class="absolute top-2 right-2 bg-leaf text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Facebook</span></a>
         </div>
 
         <!-- Follow CTA -->
         <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-10 reveal">
-          <a href="#" onclick="return false;"
+          <a href="#" data-placeholder-link
              class="inline-flex items-center gap-2 px-7 py-3 rounded-full border-2 border-leaf text-leaf font-bold text-sm hover:bg-leaf hover:text-white transition-all hover-scale">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
             <span data-i18n="social_follow_instagram">ติดตาม Instagram</span>
           </a>
-          <a href="#" onclick="return false;"
+          <a href="#" data-placeholder-link
              class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-charcoal text-white font-bold text-sm hover:bg-black transition-all hover-scale">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.86a8.27 8.27 0 004.84 1.55V6.96a4.85 4.85 0 01-1.07-.27z"/></svg>
             <span data-i18n="social_follow_tiktok">ติดตาม TikTok</span>
           </a>
-          <a href="#" onclick="return false;"
+          <a href="#" data-placeholder-link
              class="inline-flex items-center gap-2 px-7 py-3 rounded-full border-2 border-leaf text-leaf font-bold text-sm hover:bg-leaf hover:text-white transition-all hover-scale">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.026 4.388 11.021 10.125 11.927v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.49 0-1.956.931-1.956 1.887v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.099 24 12.073z"/></svg>
             <span data-i18n="social_follow_facebook">ติดตาม Facebook</span>
@@ -1116,13 +1089,13 @@
                 <p class="text-xs text-riceBrown text-center" data-i18n="corporate_card_desc">แอดมินฝ่ายขายองค์กรติดต่อกลับภายใน 1 ชั่วโมงทำการ</p>
                 
                 <a href="https://line.me/ti/p/~peeradet22" target="_blank" rel="noopener noreferrer"
-                   onclick="trackEvent('click_corporate_cta', { action: 'line_lead_form' })"
+                   data-track-event="click_corporate_cta" data-track-param="action" data-track-value="line_lead_form"
                    class="block w-full text-center rounded-full bg-leaf text-white font-bold py-3 text-sm hover:bg-charcoal transition-all hover-scale shadow-md border border-gold/30">
                   <span data-i18n="corporate_cta_line">ทัก LINE คุยเงื่อนไข</span>
                 </a>
                 
                 <a href="tel:+66922769055"
-                   onclick="trackEvent('click_corporate_cta', { action: 'call_lead_form' })"
+                   data-track-event="click_corporate_cta" data-track-param="action" data-track-value="call_lead_form"
                    class="block w-full text-center rounded-full border border-leaf text-leaf bg-white font-bold py-3 text-sm hover:bg-cream transition-all hover-scale">
                   <span data-i18n="corporate_cta_call">โทรด่วน 092-276-9055</span>
                 </a>
@@ -1287,6 +1260,7 @@
           </div>
 
           <p id="quick-order-form-summary-error" class="quick-order-error mt-4 hidden" data-i18n="quick_order_summary_error" role="alert" aria-live="polite">กรุณาตรวจสอบข้อมูลที่ยังไม่ครบก่อนส่ง</p>
+          <p class="mt-4 text-center text-xs text-ivory/75" data-i18n="quick_order_privacy_notice">รายละเอียดที่กรอกจะเปิดใน LINE โปรดอย่ากรอกข้อมูลส่วนบุคคลที่ไม่จำเป็น</p>
           <div class="mt-4 flex justify-center">
             <button id="quick-order-submit" type="submit" class="inline-flex items-center justify-center rounded-full border border-gold bg-ivory px-8 py-3 text-sm font-bold text-leaf transition-all hover:bg-white hover-scale" data-i18n="quick_order_submit">
               ส่งรายละเอียดไปทาง LINE
@@ -1296,7 +1270,7 @@
 
         <div class="pt-4 flex flex-col items-center gap-4">
           <a href="https://line.me/ti/p/~peeradet22" target="_blank" rel="noopener noreferrer"
-             onclick="trackCtaClick('line', 'final_cta')"
+             data-track-event="click_line_cta" data-track-value="final_cta"
              class="inline-flex items-center justify-center rounded-full bg-gold text-leaf px-10 py-4 text-base font-bold shadow-lg hover:bg-white transition-all hover-scale border border-gold">
             <svg class="mr-2 h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3C6.477 3 2 6.94 2 11.8c0 2.761 1.446 5.226 3.708 6.837L5.1 21.5l3.277-1.703c1.146.337 2.363.503 3.623.503 5.523 0 10-3.94 10-8.8S17.523 3 12 3z" fill="#06C755"/>
@@ -1353,7 +1327,7 @@
             <li class="flex items-center space-x-2">
               <span>📍</span>
               <a href="https://www.google.com/maps/place/%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B9%80%E0%B8%A1%E0%B9%88%E0%B8%B2+%E0%B8%9E%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A1/@13.7109872,100.3490274,13z/data=!3m1!4b1!4m6!3m5!1s0x62c1694045b981fd:0x682dda5fc348418d!8m2!3d13.7109072!4d100.3902271!16s%2Fg%2F11z6v4wnyn" target="_blank" rel="noopener noreferrer"
-                 onclick="trackEvent('click_google_map', { section: 'footer' })"
+                 data-track-event="click_google_map" data-track-value="footer"
                  class="inline-flex items-center rounded-full border border-gold/40 px-3 py-1.5 text-ivory transition-all hover:bg-gold hover:text-leaf">
                 <span data-i18n="footer_map_link">ดูแผนที่</span>
               </a>
@@ -1425,7 +1399,7 @@
   <!-- 18. Mobile Sticky Bottom CTA (LINE Floating Button) -->
   <div id="sticky-line-cta" class="mobile-sticky-cta sticky-cta-slide md:hidden">
     <a href="https://line.me/ti/p/~peeradet22" target="_blank" rel="noopener noreferrer"
-       onclick="trackCtaClick('line', 'mobile_sticky')"
+       data-track-event="click_line_cta" data-track-value="mobile_sticky"
        class="w-full h-full flex items-center justify-center space-x-2 pb-safe select-none">
       <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M12 3C6.477 3 2 6.94 2 11.8c0 2.761 1.446 5.226 3.708 6.837L5.1 21.5l3.277-1.703c1.146.337 2.363.503 3.623.503 5.523 0 10-3.94 10-8.8S17.523 3 12 3z" fill="#06C755"/>
@@ -1435,6 +1409,7 @@
     </a>
   </div>
 
+  <script src="assets/js/i18n/html-policy.js"></script>
   <script src="assets/js/i18n/translations.js"></script>
   <script src="assets/js/core/quick-order.js"></script>
   <script src="assets/js/ui/custom-dropdown.js"></script>

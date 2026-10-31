@@ -156,6 +156,7 @@ const textTranslations = {
     quick_order_delivery_1_week: "ภายใน 1 สัปดาห์",
     quick_order_delivery_custom_date: "ระบุวันที่เอง",
     quick_order_submit: "ส่งรายละเอียดไปทาง LINE",
+    quick_order_privacy_notice: "รายละเอียดที่กรอกจะเปิดใน LINE โปรดอย่ากรอกข้อมูลส่วนบุคคลที่ไม่จำเป็น",
     quick_order_summary_error: "กรุณาตรวจสอบข้อมูลที่ยังไม่ครบก่อนส่ง",
     quick_order_error_select_prefix: "กรุณาเลือก",
     quick_order_error_specify_prefix: "กรุณาระบุ",
@@ -363,6 +364,7 @@ const textTranslations = {
     quick_order_delivery_1_week: "Within 1 week",
     quick_order_delivery_custom_date: "Choose a date",
     quick_order_submit: "Send details via LINE",
+    quick_order_privacy_notice: "Your details will open in LINE. Please do not enter unnecessary personal information.",
     quick_order_summary_error: "Please complete the required fields before sending.",
     quick_order_error_select_prefix: "Please select ",
     quick_order_error_specify_prefix: "Please specify ",
@@ -547,8 +549,11 @@ function applyHtmlTranslations(lang) {
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
     const key = el.getAttribute("data-i18n-html");
     const value = getHtmlTranslation(lang, key);
-    if (value) {
+    const policy = window.PremiumKhaoMaoHtmlPolicy;
+    if (value && policy?.isAllowedHtmlTranslation(value)) {
       el.innerHTML = value;
+    } else if (value) {
+      el.textContent = value;
     }
   });
 }
