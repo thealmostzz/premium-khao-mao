@@ -1238,7 +1238,8 @@
 
             <div>
               <label for="quick-order-budget-value" class="quick-order-label" data-i18n="quick_order_budget_value_label">งบที่ต้องการระบุ</label>
-              <input id="quick-order-budget-value" name="budgetValue" type="number" min="0" inputmode="numeric" class="quick-order-input" data-i18n-attr="placeholder:quick_order_budget_value_placeholder">
+              <input id="quick-order-budget-value" name="budgetValue" type="number" min="0" max="1000000" inputmode="numeric" class="quick-order-input" aria-describedby="quick-order-budget-value-error" data-i18n-attr="placeholder:quick_order_budget_value_placeholder">
+              <p id="quick-order-budget-value-error" class="quick-order-error hidden" aria-live="polite"></p>
             </div>
 
             <div>

@@ -11,8 +11,11 @@
     selectPrefix: "กรุณาเลือก",
     specifyPrefix: "กรุณาระบุ",
     quantityMin: "กรุณาเลือกจำนวนอย่างน้อย 1",
-    pastDate: "กรุณาเลือกวันที่ที่ไม่ย้อนหลัง"
+    pastDate: "กรุณาเลือกวันที่ที่ไม่ย้อนหลัง",
+    budgetValueRange: "กรุณาระบุงบระหว่าง 0 - 1,000,000 บาท"
   };
+
+  const MAX_BUDGET_VALUE = 1000000;
 
   const sanitizeText = (value) =>
     String(value ?? "")
@@ -49,6 +52,14 @@
 
     if (!values.budgetRange) {
       errors.budgetRange = `${messages.selectPrefix}${fieldNames.budgetRange || "ช่วงงบประมาณ"}`;
+    }
+
+    const budgetValue = String(values.budgetValue ?? "").trim();
+    if (budgetValue) {
+      const amount = Number(budgetValue);
+      if (!(amount >= 0 && amount <= MAX_BUDGET_VALUE)) {
+        errors.budgetValue = messages.budgetValueRange;
+      }
     }
 
     if (values.deliveryNeed === "custom-date") {
@@ -101,6 +112,7 @@
 
   return {
     DEFAULT_VALIDATION_MESSAGES,
+    MAX_BUDGET_VALUE,
     sanitizeText,
     validateQuickOrder,
     buildLineMessage,

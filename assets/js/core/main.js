@@ -491,6 +491,7 @@ const QUICK_ORDER_ERROR_FIELD_IDS = {
   customProduct: "quick-order-custom-product-error",
   quantity: "quick-order-quantity-error",
   budgetRange: "quick-order-budget-range-error",
+  budgetValue: "quick-order-budget-value-error",
   deliveryNeed: "quick-order-delivery-need-error",
   deliveryDate: "quick-order-delivery-date-error"
 };
@@ -587,7 +588,8 @@ function getQuickOrderValidationConfig() {
       selectPrefix: getQuickOrderTranslation("quick_order_error_select_prefix") || "กรุณาเลือก",
       specifyPrefix: getQuickOrderTranslation("quick_order_error_specify_prefix") || "กรุณาระบุ",
       quantityMin: getQuickOrderTranslation("quick_order_error_quantity_min") || "กรุณาเลือกจำนวนอย่างน้อย 1",
-      pastDate: getQuickOrderTranslation("quick_order_error_past_date") || "กรุณาเลือกวันที่ที่ไม่ย้อนหลัง"
+      pastDate: getQuickOrderTranslation("quick_order_error_past_date") || "กรุณาเลือกวันที่ที่ไม่ย้อนหลัง",
+      budgetValueRange: getQuickOrderTranslation("quick_order_error_budget_value_range") || "กรุณาระบุงบระหว่าง 0 - 1,000,000 บาท"
     }
   };
 }

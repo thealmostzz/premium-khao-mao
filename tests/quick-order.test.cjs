@@ -240,3 +240,15 @@ test("formatDeliveryDate returns a readable date for TH and EN", () => {
     "July 15, 2026"
   );
 });
+
+test("validateQuickOrder caps the optional budget value at 1,000,000", () => {
+  const base = { product: "a", quantity: "1", budgetRange: "x", deliveryNeed: "urgent" };
+  const check = (budgetValue) => quickOrder.validateQuickOrder({ ...base, budgetValue }).errors.budgetValue;
+
+  assert.equal(check(""), undefined);
+  assert.equal(check("0"), undefined);
+  assert.equal(check("1000000"), undefined);
+  assert.ok(check("1000001"));
+  assert.ok(check("-1"));
+  assert.ok(check("1e308"));
+});
