@@ -9,7 +9,7 @@ Static, no-build-framework landing page for "ข้าวเม่าพรี�
 ## Commands
 
 ```bash
-npm run build:tailwind    # compile Tailwind (see caveat below — not actually loaded by the pages)
+npm run build:tailwind    # compile Tailwind into assets/css/generated/tailwind.css (must be re-run and committed after changing classes or theme)
 npm run watch:tailwind    # same, in watch mode
 ```
 
@@ -24,24 +24,34 @@ There is no dev server config in this repo — open `index.html`/`legal.html` di
 
 ## Architecture
 
-### Tailwind is loaded at runtime, not from the build output — this is the most surprising thing here
+### Tailwind is precompiled, and the generated CSS is committed
 
-Both `index.html` and `legal.html` load `assets/vendor/js/tailwind-cdn.js` (a vendored copy of the Tailwind browser JIT compiler) and configure it via an inline `<script>tailwind.config = {...}</script>` block in each page's `<head>`. **`assets/css/generated/tailwind.css` (the output of `npm run build:tailwind`, driven by `config/tailwind.config.js`) is not referenced by either HTML page.** Running the build script does not change what the site actually looks like.
+Both `index.html` and `legal.html` link `assets/css/generated/tailwind.css`, built by `npm run build:tailwind` from `assets/css/source/tailwind-input.css` with `config/tailwind.config.js`. The pages do not run Tailwind in the browser, and the CSP (`script-src 'self'`) forbids inline scripts.
 
-- To change theme tokens (colors, fonts) that actually take effect, edit the inline `tailwind.config` object in **both** `index.html` and `legal.html` — keep them in sync.
-- `assets/css/base/main.css` is the real hand-written CSS (transitions/micro-animations) and is the only stylesheet actually linked.
-- `config/tailwind.config.js` / `build:tailwind` exist but are effectively dead code paths for the live site.
+- A new Tailwind class only takes effect after you rebuild and commit `tailwind.css`. The config scans `index.html`, `legal.html` and `assets/js/**/*.js`.
+- Theme tokens (colors, fonts) live in `config/tailwind.config.js` only. There is no inline `tailwind.config` in the pages anymore.
+- `assets/css/base/main.css` is the hand-written CSS (transitions/micro-animations) and is linked after the generated CSS.
+- `assets/vendor/js/tailwind-cdn.js` is no longer loaded by any page; `tests/security-hardening.test.cjs` asserts it stays out.
+
+### Security guardrails (`tests/security-hardening.test.cjs`)
+
+- Pages must have no executable inline `<script>` and no `on*=` attributes; JSON-LD is the only allowed inline script.
+- Both pages carry a `Content-Security-Policy` meta tag.
+- `data-i18n-html` values are only applied via `innerHTML` if `assets/js/i18n/html-policy.js` allows them (`<br>`, `<span class>`, and the privacy-policy `<a>`); anything else falls back to `textContent`.
 
 ### Script load order matters
 
-Both pages load scripts in this order at the end of `<body>`:
+`index.html` loads scripts in this order at the end of `<body>`:
 
 ```
+assets/js/i18n/html-policy.js
 assets/js/i18n/translations.js
 assets/js/core/quick-order.js
 assets/js/ui/custom-dropdown.js
 assets/js/core/main.js
 ```
+
+`legal.html` loads `html-policy.js`, `translations.js`, then `assets/js/core/legal-page.js`.
 
 `quick-order.js` and `custom-dropdown.js` are UMD modules (`(function(global, factory) {...})`) so they work both as browser globals and via `require()` in the Node test suite with no build step.
 
@@ -68,5 +78,5 @@ Past feature work in this repo was done via the Superpowers skill workflow — e
 
 - UI chrome copy (nav, buttons, meta): `assets/js/i18n/translations.js`
 - Product/review/FAQ copy: `LOCALIZED_CONTENT` in `assets/js/core/main.js`
-- Theme colors/fonts: inline `tailwind.config` block in `index.html` **and** `legal.html` (keep in sync)
+- Theme colors/fonts: `config/tailwind.config.js`, then `npm run build:tailwind`
 - Product/brand images: `assets/images/` — keep existing naming convention and watch file size
