@@ -31,7 +31,7 @@ Both `index.html` and `legal.html` link `assets/css/generated/tailwind.css`, bui
 - A new Tailwind class only takes effect after you rebuild and commit `tailwind.css`. The config scans `index.html`, `legal.html` and `assets/js/**/*.js`.
 - Theme tokens (colors, fonts) live in `config/tailwind.config.js` only. There is no inline `tailwind.config` in the pages anymore.
 - `assets/css/base/main.css` is the hand-written CSS (transitions/micro-animations) and is linked after the generated CSS.
-- `assets/vendor/js/tailwind-cdn.js` is no longer loaded by any page; `tests/security-hardening.test.cjs` asserts it stays out.
+- The vendored Tailwind browser build (`tailwind-cdn.js`) was removed; `tests/security-hardening.test.cjs` fails if a page references it again.
 
 ### Security guardrails (`tests/security-hardening.test.cjs`)
 
