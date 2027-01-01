@@ -32,3 +32,13 @@ test("quick order warns before sending details to LINE", () => {
 test("generated CSS retains utility classes used only by the legal page", () => {
   assert.match(read("assets/css/generated/tailwind.css"), /\.max-w-6xl\{max-width:72rem\}/);
 });
+
+test("pages enforce a CSP that blocks inline and third-party scripts", () => {
+  for (const page of ["index.html", "legal.html"]) {
+    const csp = read(page).match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+    assert.ok(csp, `${page} has no CSP`);
+    assert.match(csp, /script-src 'self'(;|$)/);
+    assert.match(csp, /object-src 'none'/);
+    assert.match(csp, /base-uri 'self'/);
+  }
+});
